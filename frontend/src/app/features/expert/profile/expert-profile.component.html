@@ -1,0 +1,104 @@
+<div class="dashboard-page">
+  <!-- Header -->
+  <div class="header">
+    <div class="container">
+      <div class="logo" routerLink="/">
+        <span class="material-icons logo-icon">home_repair_service</span>
+        <span>EasyHome Expert</span>
+      </div>
+      <div class="nav">
+        <a routerLink="/expert/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+        <a routerLink="/expert/jobs" routerLinkActive="active">Jobs</a>
+        <a routerLink="/expert/earnings" routerLinkActive="active">Earnings</a>
+        <a routerLink="/expert/profile" routerLinkActive="active">Profile</a>
+        <button class="btn btn-secondary btn-sm" (click)="logout()">
+          <span class="material-icons">logout</span>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <!-- Loading State -->
+    <div class="spinner-container" *ngIf="isLoading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Profile Management -->
+    <div class="profile-container" *ngIf="!isLoading && expertProfile">
+      <div class="profile-header">
+        <h1>My Professional Profile</h1>
+        <p>Manage your public professional presence</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-sidebar">
+          <div class="photo-upload-container">
+            <div class="profile-photo-circle">
+              <img [src]="previewUrl || 'https://via.placeholder.com/150?text=Profile'" alt="Expert Photo">
+              <div class="photo-overlay" (click)="fileInput.click()">
+                <span class="material-icons">photo_camera</span>
+                <span>Change</span>
+              </div>
+            </div>
+            <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" hidden>
+            <p class="photo-hint">JPG, PNG up to 2MB</p>
+          </div>
+          
+          <div class="expert-stats-sidebar">
+            <div class="sidebar-stat">
+              <span class="label">Expert ID</span>
+              <span class="value">#{{ expertProfile.id.substring(0, 8) }}</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="label">Rating</span>
+              <span class="value"><span class="material-icons">star</span> {{ expertProfile.rating.toFixed(1) }}</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="label">Jobs Done</span>
+              <span class="value">{{ expertProfile.totalJobs }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-form-container">
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+            <div class="form-section">
+              <h3>Basic Information</h3>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" formControlName="fullName" placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" formControlName="phone" placeholder="Enter your contact number">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Professional Skills</h3>
+              <div class="form-group">
+                <label>Skills (Comma separated)</label>
+                <textarea formControlName="skills" rows="3" placeholder="e.g. Cleaning, Plumbing, Electrical"></textarea>
+                <p class="form-hint">These skills determine the job offers you receive.</p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <div class="status-messages">
+                <span class="text-success" *ngIf="successMessage">{{ successMessage }}</span>
+                <span class="text-error" *ngIf="errorMessage">{{ errorMessage }}</span>
+              </div>
+              <button type="submit" class="btn btn-primary" [disabled]="isSaving || profileForm.invalid">
+                <span class="material-icons" *ngIf="!isSaving">save</span>
+                <span class="spinner-sm" *ngIf="isSaving"></span>
+                {{ isSaving ? 'Saving...' : 'Save Profile' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

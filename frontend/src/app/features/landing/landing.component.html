@@ -1,0 +1,153 @@
+<div class="landing-page">
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">EasyHome Services</span>
+        </div>
+        <nav class="nav">
+          <a routerLink="/customer/login" class="nav-link">Customer Login</a>
+          <a routerLink="/expert/login" class="nav-link nav-link-cta">Expert Login</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hero-subtitle">ON DEMAND</p>
+          <h1 class="hero-title">
+            TRUSTED HOME
+            <span class="hero-title-highlight animated-text">
+              <span class="letter" style="animation-delay: 0s">S</span><span class="letter" style="animation-delay: 0.08s">E</span><span class="letter" style="animation-delay: 0.16s">R</span><span class="letter" style="animation-delay: 0.24s">V</span><span class="letter" style="animation-delay: 0.32s">I</span><span class="letter" style="animation-delay: 0.40s">C</span><span class="letter" style="animation-delay: 0.48s">E</span><span class="letter" style="animation-delay: 0.56s">S</span>
+            </span>
+          </h1>
+          <p class="hero-description">
+            Connect with verified, trained home-service experts for ASAP or scheduled
+            services. Fast, transparent, and reliable.
+          </p>
+
+          <!-- Service Chips -->
+          <div class="service-chips">
+            <button
+              *ngFor="let service of services"
+              class="service-chip"
+              [class.active]="service === selectedService"
+              (click)="selectService(service)">
+              <span class="chip-icon">
+                <span class="material-icons">{{ getServiceIcon(service) }}</span>
+              </span>
+              {{ service }}
+            </button>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="cta-buttons">
+            <button class="btn btn-primary btn-large btn-glow" (click)="navigateToBookService()">
+              <span class="material-icons btn-icon">handyman</span>
+              BOOK SERVICE
+            </button>
+            <button class="btn btn-secondary btn-large" (click)="navigateToBecomeExpert()">
+              <span class="material-icons btn-icon">engineering</span>
+              BECOME AN EXPERT
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-image-wrapper">
+            <img src="assets/images/hero-illustration.png" alt="Home service professionals" class="hero-img" />
+            <div class="floating-badge badge-1">
+              <span class="material-icons">verified</span>
+              <span>Verified Pros</span>
+            </div>
+            <div class="floating-badge badge-2">
+              <span class="material-icons">schedule</span>
+              <span>24/7 Available</span>
+            </div>
+            <div class="floating-badge badge-3">
+              <span class="material-icons">star</span>
+              <span>4.9 Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number">10K+</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Expert Professionals</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Service Categories</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">4.9</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator" (click)="scrollToFeatures()">
+        <span class="scroll-text">Explore More</span>
+        <span class="scroll-arrow">
+          <span class="material-icons">keyboard_arrow_down</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <p class="features-subtitle">WHY CHOOSE US</p>
+      <h2 class="section-title">Why Choose EasyHome Services?</h2>
+
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features; let i = index"
+             [style.animation-delay]="i * 0.1 + 's'">
+          <div class="feature-icon">
+            <span class="material-icons">{{ feature.icon }}</span>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">🏠 EasyHome Services</span>
+          <p class="footer-tagline">Your trusted home services partner</p>
+        </div>
+        <div class="footer-actions">
+          <button class="btn btn-primary" (click)="navigateToBookService()">
+            Book Service
+          </button>
+          <button class="btn btn-outline" (click)="navigateToBecomeExpert()">
+            Become an Expert
+          </button>
+        </div>
+        <p class="copyright">© 2026 EasyHome Services. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>

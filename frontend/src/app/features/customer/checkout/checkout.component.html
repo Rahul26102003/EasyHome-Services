@@ -1,0 +1,149 @@
+<div class="checkout-page">
+  <div class="checkout-container" *ngIf="!isLoading && booking">
+    <div class="checkout-header">
+      <button class="back-btn" [routerLink]="['/customer/bookings', booking.id]">
+        <span class="material-icons">arrow_back</span>
+      </button>
+      <h1>Checkout</h1>
+    </div>
+
+    <div class="checkout-content">
+      <!-- Left side: Payment Methods -->
+      <div class="payment-section">
+        <div class="card payment-card">
+          <h2>Payment Method</h2>
+          <div class="payment-tabs">
+            <div class="tab" [class.active]="selectedPaymentTab === 'Card'" (click)="setPaymentTab('Card')">
+              <span class="material-icons">credit_card</span>
+              Card
+            </div>
+            <div class="tab" [class.active]="selectedPaymentTab === 'UPI'" (click)="setPaymentTab('UPI')">
+              <span class="material-icons">account_balance_wallet</span>
+              UPI
+            </div>
+            <div class="tab" [class.active]="selectedPaymentTab === 'NetBanking'" (click)="setPaymentTab('NetBanking')">
+              <span class="material-icons">account_balance</span>
+              Net Banking
+            </div>
+          </div>
+
+          <form [formGroup]="paymentForm" class="payment-form">
+            <!-- Card Form -->
+            <div *ngIf="selectedPaymentTab === 'Card'" class="animated-tab">
+              <div class="form-group">
+                <label>Card Number</label>
+                <div class="input-with-icon">
+                  <span class="material-icons">lock</span>
+                  <input type="text" formControlName="cardNumber" placeholder="xxxx xxxx xxxx xxxx">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" formControlName="cardholderName" placeholder="Full Name">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Expiry Date</label>
+                  <input type="text" formControlName="expiryDate" placeholder="MM / YY">
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input type="password" formControlName="cvv" placeholder="***">
+                </div>
+              </div>
+            </div>
+
+            <!-- UPI Form -->
+            <div *ngIf="selectedPaymentTab === 'UPI'" class="animated-tab">
+              <div class="form-group">
+                <label>UPI ID</label>
+                <input type="text" formControlName="upiId" placeholder="username@upi">
+                <p class="help-text">You will receive a request on your UPI app</p>
+              </div>
+            </div>
+
+            <!-- Net Banking -->
+            <div *ngIf="selectedPaymentTab === 'NetBanking'" class="animated-tab">
+              <div class="form-group">
+                <label>Select Bank</label>
+                <select formControlName="bank" class="form-control">
+                  <option value="HDFC">HDFC Bank</option>
+                  <option value="SBI">State Bank of India</option>
+                  <option value="ICICI">ICICI Bank</option>
+                  <option value="AXIS">Axis Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="pay-button" [disabled]="paymentForm.invalid || isProcessing" (click)="processPayment()">
+              <span *ngIf="!isProcessing">Pay ₹{{ booking.quotedAmount | number:'1.2-2' }}</span>
+              <div class="loader" *ngIf="isProcessing"></div>
+              <span *ngIf="isProcessing">Processing...</span>
+            </button>
+            <p class="secure-text">
+              <span class="material-icons">verified_user</span>
+              100% Secure Payment Powered by Urban-Company Secure
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right side: Summary -->
+      <div class="summary-section">
+        <div class="card summary-card">
+          <h2>Order Summary</h2>
+          
+          <div class="summary-item service-info">
+            <div class="service-icon">🧹</div>
+            <div>
+              <h3>{{ service?.name }}</h3>
+              <p>{{ booking.scheduledStartTime | date:'medium' }}</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="price-breakup">
+            <div class="price-row">
+              <span>Standard Charge</span>
+              <span>₹{{ getBasePrice() | number:'1.2-2' }}</span>
+            </div>
+            <div class="price-row">
+              <span>GST (18%)</span>
+              <span>₹{{ getGst() | number:'1.2-2' }}</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span>₹{{ booking.quotedAmount | number:'1.2-2' }}</span>
+            </div>
+          </div>
+
+          <div class="expert-card" *ngIf="expert">
+            <img [src]="expert.profileImage || 'assets/images/default-avatar.png'" alt="expert">
+            <div>
+              <p class="label">Professional Assigned</p>
+              <p class="name">{{ expert.fullName }}</p>
+            </div>
+            <div class="rating">
+              <span class="material-icons">star</span>
+              {{ expert.rating }}
+            </div>
+          </div>
+
+          <div class="address-card" *ngIf="address">
+            <span class="material-icons">location_on</span>
+            <div>
+              <p class="label">Service Location</p>
+              <p class="text">{{ address.line1 }}, {{ address.city }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="shimmer-card"></div>
+    <div class="shimmer-card"></div>
+  </div>
+</div>

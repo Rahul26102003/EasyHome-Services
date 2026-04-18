@@ -1,0 +1,145 @@
+<div class="modify-page">
+  <div class="header-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <button class="icon-btn-back" [routerLink]="['/customer/bookings', booking?.id]">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <h1 class="page-title">Modify Booking</h1>
+        </div>
+        <div class="booking-badge">#{{ booking?.id?.substring(0, 8) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container main-content" *ngIf="!isLoading && booking">
+    <div class="row layout-grid">
+      
+      <!-- Left: Current Booking Summary -->
+      <div class="col-summary">
+        <div class="card summary-card glass">
+          <div class="card-header">
+            <span class="material-icons">info</span>
+            <h2>Current Booking</h2>
+          </div>
+          
+          <div class="booking-snapshot">
+            <div class="snapshot-item">
+              <span class="material-icons">construction</span>
+              <div>
+                <label>Service</label>
+                <div class="value">{{ currentBookingServiceName || 'Standard Service' }}</div>
+              </div>
+            </div>
+
+            <div class="snapshot-item">
+              <span class="material-icons">calendar_today</span>
+              <div>
+                <label>Scheduled For</label>
+                <div class="value">{{ booking.scheduledStartTime | date:'MMM d, y · h:mm a' }}</div>
+              </div>
+            </div>
+
+            <div class="snapshot-item">
+              <span class="material-icons">payments</span>
+              <div>
+                <label>Amount Paid</label>
+                <div class="value amount">₹{{ (booking.quotedAmount || 0) | number:'1.2-2' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="expert-minicard" *ngIf="booking.expertId">
+            <div class="dot-indicator online"></div>
+            <span class="material-icons">person</span>
+            <span>Professional Assigned</span>
+          </div>
+
+          <div class="refund-notice" *ngIf="paymentWarning">
+            <span class="material-icons">history_query</span>
+            <p>Changing service requires a new payment. Your current ₹{{ booking.quotedAmount | number:'1.2-2' }} will be refunded in 5-7 days.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Modification Form -->
+      <div class="col-form">
+        <div class="card form-card">
+          <div class="card-header">
+            <span class="material-icons">edit_calendar</span>
+            <h2>Reschedule or Update</h2>
+          </div>
+
+          <form [formGroup]="modifyForm" (ngSubmit)="updateBooking()" class="modern-form">
+            <div class="form-section">
+              <h3>Service & Professional</h3>
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label>Select Service</label>
+                  <div class="select-wrapper">
+                    <select formControlName="serviceId">
+                      <option *ngFor="let s of services" [value]="s.id">{{ s.name }} (₹{{ s.startingPrice }})</option>
+                    </select>
+                    <span class="material-icons select-arrow">expand_more</span>
+                  </div>
+                </div>
+                <div class="form-group flex-1">
+                  <label>Expert Preference</label>
+                  <div class="select-wrapper">
+                    <select formControlName="expertId">
+                      <option value="">Any</option>
+                      <option *ngFor="let e of experts" [value]="e.userId">{{ e.fullName }}</option>
+                    </select>
+                    <span class="material-icons select-arrow">expand_more</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Date & Time</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>New Date</label>
+                  <div class="input-with-icon">
+                    <span class="material-icons">event</span>
+                    <input type="date" formControlName="scheduledDate">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>New Time</label>
+                  <div class="input-with-icon">
+                    <span class="material-icons">schedule</span>
+                    <input type="time" formControlName="scheduledTime">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Instructions</h3>
+              <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea formControlName="notes" placeholder="Tell us if anything changed..." rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-update" [disabled]="modifyForm.invalid || isLoading">
+                <span class="material-icons" *ngIf="!isLoading">check_circle</span>
+                <span *ngIf="!paymentWarning">Reschedule Booking</span>
+                <span *ngIf="paymentWarning">Proceed to Checkout</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container loading-overlay" *ngIf="isLoading">
+    <div class="loader-pulse"></div>
+  </div>
+</div>
